@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.dao.UserMapper">
+
+    <resultMap id="UserResultMap" type="com.example.demo.entity.User">
+        <id property="id" column="id"/>
+        <result property="date" column="date"/>
+        <result property="name" column="name"/>
+        <result property="province" column="province"/>
+        <result property="city" column="city"/>
+        <result property="address" column="address"/>
+        <result property="zip" column="zip"/>
+    </resultMap>
+
+    <select id="findAll" resultMap="UserResultMap">
+        SELECT * FROM User ORDER BY id DESC
+    </select>
+
+    <select id="findById" resultMap="UserResultMap">
+        SELECT * FROM User WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO User (date, name, province, city, address, zip)
+        VALUES (#{date}, #{name}, #{province}, #{city}, #{address}, #{zip})
+    </insert>
+
+    <update id="update">
+        UPDATE User
+        SET date = #{date}, name = #{name}, province = #{province},
+            city = #{city}, address = #{address}, zip = #{zip}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM User WHERE id = #{id}
+    </delete>
+
+    <select id="searchByName" resultMap="UserResultMap">
+        SELECT * FROM User WHERE name LIKE CONCAT('%', #{name}, '%') ORDER BY id DESC
+    </select>
+
+</mapper>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.dao.UserTMapper">
+
+    <resultMap id="UserTResultMap" type="com.example.demo.entity.UserT">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="password" column="password"/>
+        <result property="email" column="email"/>
+        <result property="birthday" column="birthday"/>
+        <result property="money" column="money"/>
+        <result property="avatar" column="avatar"/>
+    </resultMap>
+
+    <select id="findByName" resultMap="UserTResultMap">
+        SELECT * FROM userT WHERE name = #{name}
+    </select>
+
+    <select id="login" resultMap="UserTResultMap">
+        SELECT * FROM userT WHERE name = #{name} AND password = #{password}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO userT (name, password, email, birthday, money, avatar)
+        VALUES (#{name}, #{password}, #{email}, #{birthday}, #{money}, #{avatar})
+    </insert>
+
+    <update id="updatePassword">
+        UPDATE userT SET password = #{newPassword}
+        WHERE name = #{name} AND password = #{oldPassword}
+    </update>
+
+    <select id="findById" resultMap="UserTResultMap">
+        SELECT * FROM userT WHERE id = #{id}
+    </select>
+
+    <update id="updateAvatar">
+        UPDATE userT SET avatar = #{avatar} WHERE id = #{id}
+    </update>
+
+</mapper>
